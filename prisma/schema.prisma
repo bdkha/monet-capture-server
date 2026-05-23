@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Expense {
+  id        String  @id
+  amount    Int
+  category  String
+  note      String  @default("")
+  date      String
+  photoUri  String  @default("") @map("photo_uri")
+  createdAt String  @map("created_at")
+  mood      String?
+
+  @@map("expenses")
+}
+
+model Category {
+  id        String @id
+  key       String
+  kind      String @default("custom")
+  emoji     String
+  color     String
+  sortOrder Int    @default(0) @map("sort_order")
+
+  @@map("categories")
+}
+
+model Budget {
+  month      String @id
+  totalCap   Int    @map("total_cap")
+  categories String
+
+  @@map("budgets")
+}
